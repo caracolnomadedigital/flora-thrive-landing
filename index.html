@@ -158,7 +158,79 @@ footer a{color:rgba(255,255,255,0.4);}
 }
 .ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;}
 @media(max-width:640px){.ba-grid{grid-template-columns:1fr;}}
+
+/* CONFIRMATION POPUP */
+.popup-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(28,58,26,0.85);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.popup-overlay.show { display: flex; }
+.popup-box {
+  background: #FDF8F0;
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  animation: popIn 0.3s ease;
+}
+@keyframes popIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.popup-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.popup-box h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  color: var(--gd);
+  margin-bottom: 0.75rem;
+  font-weight: 400;
+}
+.popup-box p { font-size: 0.88rem; color: var(--tm); line-height: 1.7; margin-bottom: 0.75rem; }
+.popup-box .popup-note {
+  font-size: 0.78rem;
+  color: var(--am);
+  font-weight: 500;
+  background: #FEF3C7;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1.25rem;
+}
+.popup-close {
+  background: var(--gd);
+  color: #F0EDE6;
+  border: none;
+  border-radius: 4px;
+  padding: 0.75rem 2rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+}
+.popup-close:hover { background: var(--gm); }
 </style>
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '27067360656224760');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=27067360656224760&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 
@@ -365,7 +437,12 @@ document.getElementById('f1').addEventListener('submit',async function(e){
   const btn=this.querySelector('.btn-sub');
   btn.textContent='Sending...';btn.disabled=true;
   const ok=await sub(document.getElementById('n1').value,document.getElementById('e1').value);
-  if(ok){document.getElementById('fc').style.display='none';document.getElementById('fs').style.display='block';}
+  if(ok){
+    document.getElementById('fc').style.display='none';
+    document.getElementById('fs').style.display='block';
+    document.getElementById('popup').classList.add('show');
+    if(typeof fbq !== 'undefined') fbq('track', 'Lead');
+  }
   else{btn.textContent='Try again →';btn.disabled=false;}
 });
 document.getElementById('f2').addEventListener('submit',async function(e){
@@ -373,7 +450,12 @@ document.getElementById('f2').addEventListener('submit',async function(e){
   const btn=this.querySelector('.btn-sub');
   btn.textContent='Sending...';btn.disabled=true;
   const ok=await sub(document.getElementById('n2').value,document.getElementById('e2').value);
-  if(ok){btn.textContent='✓ Check your inbox!';btn.style.background='#97C459';}
+  if(ok){
+    btn.textContent='✓ Check your inbox!';
+    btn.style.background='#97C459';
+    document.getElementById('popup').classList.add('show');
+    if(typeof fbq !== 'undefined') fbq('track', 'Lead');
+  }
   else{btn.textContent='Try again →';btn.disabled=false;}
 });
 </script>
