@@ -282,7 +282,7 @@ function ml_webform_success_44558265(){
   var $=ml_jQuery||jQuery;
   $('.ml-subscribe-form-44558265 .row-success').show();
   $('.ml-subscribe-form-44558265 .row-form').hide();
-  if(typeof fbq!=='undefined') fbq('track','Lead');
+  if(typeof fbq!=='undefined') fbq('track','Lead', {currency: 'USD', value: 0.00});
   var p=document.getElementById('popup');
   if(p) p.classList.add('show');
 }
